@@ -25,11 +25,12 @@
   </main>
   <script>
   // Invite redirect (decision 0160): /aceofshapes/invite/?ref=CODE → Play with the install referrer
-  // "utm_source=invite&utm_medium=referral&ref=CODE", read by the game through the Play Install Referrer API.
+  // "utm_source=invite&utm_medium=friend&ref=CODE", read by the game through the Play Install Referrer API.
   // No cookies, nothing stored, nothing sent anywhere but Google Play.
   (function () {
     var ref = (new URLSearchParams(location.search).get('ref') || '').trim();
-    if (!/^[A-Za-z0-9_-]{4,32}$/.test(ref)) ref = '';
+    ref = ref.toUpperCase();
+    if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(ref)) ref = '';  // game alphabet, 6 chars (0160); else plain Play link
     var fr = (navigator.language || '').toLowerCase().indexOf('fr') === 0;
     if (fr) {
       document.documentElement.lang = 'fr';
@@ -40,7 +41,7 @@
       document.getElementById('tm').textContent = 'Google Play et le logo Google Play sont des marques de Google LLC.';
     }
     var url = 'https://play.google.com/store/apps/details?id=com.heightcube.aceofshapes';
-    if (ref) url += '&referrer=' + encodeURIComponent('utm_source=invite&utm_medium=referral&ref=' + ref);
+    if (ref) url += '&referrer=' + encodeURIComponent('utm_source=invite&utm_medium=friend&ref=' + ref);
     document.getElementById('go').href = url;
     if (ref) setTimeout(function () { location.replace(url); }, 1200);
   })();
