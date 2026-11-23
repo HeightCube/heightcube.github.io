@@ -566,3 +566,9 @@ a.badge-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .play-badge { display: inline-block; line-height: 0; }
 .play-badge img { height: 4rem; width: auto; margin-left: -0.4rem; }
 .tm-note { font-size: var(--fs-sm); color: var(--muted); margin: var(--s-3) 0 0; }
+
+/* Invite landing page (aceofshapes/invite/) */
+.invite { text-align: center; padding-block: var(--s-8); max-width: 34rem; }
+.invite .pk-icon { margin: 0 auto var(--s-4); display: block; }
+.invite h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+.invite p { color: var(--muted); }

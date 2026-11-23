@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ace of Shapes invitation — HeightCube</title>
+  <meta name="description" content="A friend invited you to Ace of Shapes: Tower Defense. Install it from Google Play to unlock an exclusive look.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HeightCube">
+  <meta property="og:title" content="You're invited to Ace of Shapes">
+  <meta property="og:description" content="How many waves can you hold? Install the game and finish your first run to unlock the exclusive Ambassador theme.">
+  <meta property="og:image" content="https://heightcube.github.io/apps/aceofshapes/feature.webp">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <main id="main" class="wrap invite">
+    <img class="pk-icon" src="../../apps/aceofshapes/icon.png" width="112" height="112" alt="">
+    <h1 id="t">You're invited to Ace of Shapes</h1>
+    <p id="p">A friend shared the game with you. Install it from Google Play and finish your first run to unlock the exclusive <strong>Ambassador</strong> theme.</p>
+    <p><a id="go" class="play-badge" href="https://play.google.com/store/apps/details?id=com.heightcube.aceofshapes"><img id="badge" src="../../apps/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+    <p class="tm-note" id="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </main>
+  <script>
+  // Invite redirect (decision 0160): /aceofshapes/invite/?ref=CODE → Play with the install referrer
+  // "utm_source=invite&utm_medium=referral&ref=CODE", read by the game through the Play Install Referrer API.
+  // No cookies, nothing stored, nothing sent anywhere but Google Play.
+  (function () {
+    var ref = (new URLSearchParams(location.search).get('ref') || '').trim();
+    if (!/^[A-Za-z0-9_-]{4,32}$/.test(ref)) ref = '';
+    var fr = (navigator.language || '').toLowerCase().indexOf('fr') === 0;
+    if (fr) {
+      document.documentElement.lang = 'fr';
+      document.getElementById('t').textContent = 'Tu es invité à Ace of Shapes';
+      document.getElementById('p').innerHTML = 'Un ami t’a partagé le jeu. Installe-le depuis Google Play et termine ta première partie pour débloquer le thème exclusif <strong>Ambassadeur</strong>.';
+      document.getElementById('badge').src = '../../apps/google-play-fr.png';
+      document.getElementById('badge').alt = 'Disponible sur Google Play';
+      document.getElementById('tm').textContent = 'Google Play et le logo Google Play sont des marques de Google LLC.';
+    }
+    var url = 'https://play.google.com/store/apps/details?id=com.heightcube.aceofshapes';
+    if (ref) url += '&referrer=' + encodeURIComponent('utm_source=invite&utm_medium=referral&ref=' + ref);
+    document.getElementById('go').href = url;
+    if (ref) setTimeout(function () { location.replace(url); }, 1200);
+  })();
+  </script>
+</body>
+</html>
