@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI vs Human friend card — HeightCube</title>
+  <meta name="description" content="A friend sent you their AI vs Human card. Open it in the game to add them as a friend.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <main id="main" class="wrap invite">
+    <img class="pk-icon" src="../../apps/aivshuman/icon.png" width="112" height="112" alt="">
+    <h1>A friend sent you their AI vs Human card</h1>
+    <div id="card" hidden>
+      <p>Open it in the game to add them as a friend.</p>
+      <p><a id="open" class="btn" href="#">Open in AI vs Human</a></p>
+      <pre id="code" class="card-code" aria-label="Friend code"></pre>
+      <p><button id="copy" type="button" class="btn btn-quiet">Copy code</button></p>
+      <p>Or paste this code in the game: Friends, then Add a friend.</p>
+    </div>
+    <p id="nocard" hidden>Get AI vs Human on Google Play.</p>
+    <p><a id="go" class="play-badge" href="https://play.google.com/store/apps/details?id=com.heightcube.aivshuman"><img src="../../apps/google-play-en.png" width="646" height="250" alt="Get it on Google Play"></a></p>
+    <p class="tm-note">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </main>
+  <script>
+  // Friend card page (AI vs Human decision 0079): /aivshuman/f/#CARD.
+  // The card stays in the URL fragment, which browsers never send to the server. This page sends it nowhere
+  // except into the Google Play install referrer, read by the game on first launch. No cookies, no storage, no analytics.
+  (function () {
+    var card = location.hash.replace(/^#/, '').toUpperCase().replace(/[\s-]/g, '').replace(/[^0-9A-HJKMNP-TV-Z]/g, '');
+    var play = 'https://play.google.com/store/apps/details?id=com.heightcube.aivshuman';
+    if (!card || card.length > 300) { document.getElementById('nocard').hidden = false; return; }
+    document.getElementById('card').hidden = false;
+    document.getElementById('open').href = 'https://heightcube.github.io/aivshuman/f/#' + card;
+    document.getElementById('code').textContent = card.match(/.{1,5}/g).join(' ');
+    document.getElementById('go').href = play + '&referrer=' + encodeURIComponent('card=' + card + '&utm_source=friend&utm_medium=friend');
+    var btn = document.getElementById('copy');
+    btn.addEventListener('click', function () {
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(card).then(done, function () {});
+    });
+  })();
+  </script>
+</body>
+</html>

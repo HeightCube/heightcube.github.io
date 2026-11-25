@@ -1,0 +1,27 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.heightcube.aivshuman",
+      "sha256_cert_fingerprints": [
+        "1D:FB:5D:42:6B:4E:E7:ED:45:F2:5A:CF:0C:16:D7:58:91:4D:62:AB:F8:27:C8:8F:46:5F:78:F8:FC:41:1D:E0",
+        "76:D3:2E:E0:4F:FF:16:90:50:6D:1E:EB:5F:A7:41:BC:F5:D1:54:B2:97:91:82:AF:82:02:F8:22:4E:0C:30:B8"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.heightcube.aivshuman.dev",
+      "sha256_cert_fingerprints": [
+        "76:D3:2E:E0:4F:FF:16:90:50:6D:1E:EB:5F:A7:41:BC:F5:D1:54:B2:97:91:82:AF:82:02:F8:22:4E:0C:30:B8"
+      ]
+    }
+  }
+]
