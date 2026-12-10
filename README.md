@@ -30,7 +30,7 @@ Plain HTML and CSS, no build step, no external requests.
 - **Text:** edit `index.html` directly. Each section is a `<section>` with an `id`
   (`top`, `about`, `apps`, `contact`, `privacy`) that matches the header links.
 - **Layout of the home page:** the hero (`.hero`: text, then the logo tile `.hero-art`, shown on wide
-  screens only), About
+  screens only), with the app strip `.app-strip` under the lead (every app's icon, name and line, linking to its card; pure-CSS loop, so the list is written twice and the second copy is `aria-hidden`; pauses on hover/focus, static swipeable row with reduced motion; add each new app to both copies, EN + FR, and keep it above the fold at 375×667), About
   (`.split`: heading beside the text on wide screens), Apps on a full-width tinted band (`.band`),
   Contact in a centred card, and a short privacy note (`.privacy-note`). Each app card has a head
   (`.app-head`), a body (`.app-body`: text beside the screenshots on wide screens) and the three
